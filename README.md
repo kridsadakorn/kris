@@ -8,7 +8,6 @@
 [![R-CMD-check](https://github.com/kridsadakorn/kris/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kridsadakorn/kris/actions/workflows/R-CMD-check.yaml)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/KRIS)](https://CRAN.R-project.org/package=KRIS)
-[![codecov](https://codecov.io/gh/kridsadakorn/kris/branch/master/graph/badge.svg?token=QO20Q25CL6)](https://app.codecov.io/gh/kridsadakorn/kris)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 [![Lifecycle:
