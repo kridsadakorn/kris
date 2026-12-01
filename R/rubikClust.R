@@ -3,7 +3,7 @@
 #' @description Clusters samples on 3 variables, such as the first three
 #' principal components. The data are first rotated in each pair of axes to
 #' the angle that best separates the points. Clusters are then split wherever
-#' the gap between neighbouring values on an axis, relative to the range of
+#' the gap between neighboring values on an axis, relative to the range of
 #' that axis, is larger than \code{min.space}.
 #'
 #' @param X A numeric matrix with samples in rows and at least 3 columns. Only
