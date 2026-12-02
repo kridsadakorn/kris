@@ -1,3 +1,7 @@
+# KRIS 1.1.14
+
+* Fixed the CRAN NOTEs from win-builder: the DESCRIPTION now cites the Hudson Fst method by its DOI only (no author names to trip the spell check), and `read.bed()`/`write.bed()` cite the PLINK paper by DOI instead of a PLINK web page that timed out (ISSUE-011).
+
 # KRIS 1.1.13
 
 * Removed the Zenodo DOI badge from the README: its link was broken (404) and the archive only holds version 1.1.7 from 2021 (ISSUE-010).

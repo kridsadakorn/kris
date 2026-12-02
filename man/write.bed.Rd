@@ -28,8 +28,9 @@ individuals in rows and SNPs in columns.
 \item \code{$snp.info}: a data.frame with the 6 columns of a BIM file.
 \item \code{$ind.info}: a data.frame with the 6 columns of a FAM file.
 }
-The file format is described at
-\url{https://www.cog-genomics.org/plink/1.9/formats#bed}.
+The file format is the PLINK 1.9 binary format, described in
+the "File formats" section of the PLINK 1.9 documentation and in
+Chang et al. (2015), GigaScience 4:7, doi:10.1186/s13742-015-0047-8.
 }
 \examples{
 
