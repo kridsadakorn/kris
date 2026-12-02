@@ -1,3 +1,9 @@
+# KRIS 1.1.12
+
+* `cal.pc.projection()` now centres and scales the cases with the mean and spread of the control group, so the cases are projected onto the control PCs. Before, the cases were centred on their own mean, which removed any shift between cases and controls. Control PCs are unchanged (ISSUE-009).
+* `cal.pc.projection()` now uses `data.type`; before, it always scaled the data as SNPs. The default is now `"snp"`, which matches what the function did before, so existing calls without `data.type` keep the same scaling (ISSUE-009).
+* `cal.pc.projection()` works with a single case (ISSUE-009).
+
 # KRIS 1.1.11
 
 * `read.bed()` no longer returns wrong genotypes when the size of the BED file does not split evenly into its internal chunks (for example 10 individuals and 6 SNPs). It now also reads individual-major BED files and stops with a message if the BED file is too short (ISSUE-008).

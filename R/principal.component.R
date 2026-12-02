@@ -142,7 +142,10 @@ cal.pc.linear <- function(X, PCscore = TRUE, no.pc = NA, data.type = "linear",
 #' names.
 #' @param no.pc Number of PCs to compute. If NA (default), all PCs are
 #' computed.
-#' @param data.type Type of data in X: "linear" (default) or "snp".
+#' @param data.type Type of data in X: "snp" (default) for SNPs in additive
+#' coding, or "linear" for numeric data. It sets how each column is scaled.
+#' Both the centre and the scale are taken from the control group and applied
+#' to the cases.
 #'
 #' @return A list in which controls come first, then cases:
 #' \itemize{
@@ -165,6 +168,7 @@ cal.pc.linear <- function(X, PCscore = TRUE, no.pc = NA, data.type = "linear",
 #'
 #' #Create a random list of disease status, 1 = Control and 2 = Case
 #'
+#' set.seed(1)
 #' ind_status <- sample(c(1,2), size = length(sample_labels), replace = TRUE)
 #'
 #' PCs <- cal.pc.projection(simsnp$snp, status = ind_status,
@@ -192,49 +196,35 @@ cal.pc.linear <- function(X, PCscore = TRUE, no.pc = NA, data.type = "linear",
 #'
 #'
 cal.pc.projection <- function(X, status, individual_id = NULL, labels = NULL,
-                              no.pc = NA, data.type = "linear"){
+                              no.pc = NA, data.type = "snp"){
 
   #Resolve missing value by median
-
   X.median = apply(X,2,median,na.rm=TRUE)
   missing.char=NA
   X = t(apply(X,1,replace.missing,missing=missing.char,rep=X.median))
 
+  idx.con = which(status==1)
+  idx.case = which(status==2)
+  X.con = X[idx.con, , drop=FALSE]
+  X.case = X[idx.case, , drop=FALSE]
+
+  new.pop = if (is.null(labels)) NULL else labels[c(idx.con, idx.case)]
+  new.id = if (is.null(individual_id)) NULL else individual_id[c(idx.con, idx.case)]
+
+  # Centre and scale with the control group only, then apply the same
+  # centre and scale to the cases, so the cases are projected onto the
+  # control PCs without being re-centred on their own mean.
+  XCM = colMeans(X.con)
   if (data.type == "snp"){
-    XPi = (colSums(X)+1)/(2+(2*dim(X)[1]))
+    XPi = (colSums(X.con)+1)/(2+(2*nrow(X.con)))
     XSD = (XPi * (1-XPi))^0.5
   }else{
     #Assume linear
-    XSD = apply(X,2,sd)
+    XSD = apply(X.con,2,sd)
   }
+  keep = which(is.finite(XSD) & XSD > 0)
 
-  X.con = X[which(status==1),]
-  X.case = X[which(status==2),]
-
-  if (!is.null(labels)){
-    new.pop = labels[which(status==1)]
-    tmp.pop = labels[which(status==2)]
-    new.pop = c(new.pop,tmp.pop)
-  }else{
-    new.pop = NULL
-  }
-
-  if (!is.null(individual_id)){
-    new.id = individual_id[which(status==1)]
-    tmp.id = individual_id[which(status==2)]
-    new.id = c(new.id,tmp.id)
-  }else{
-    new.id = NULL
-  }
-
-  X = X.con
-
-  XPi = (colSums(X)+1)/(2+(2*dim(X)[1]))
-  XSD = (XPi * (1-XPi))^0.5
-
-  XCM = colMeans(X)
-  A = t((t(X)-XCM)/XSD)
-  A = A[,colSums(is.na(A))<nrow(A)]
+  A = t((t(X.con[, keep, drop=FALSE])-XCM[keep])/XSD[keep])
 
   if (is.na(no.pc)){
     no.pc = dim(A)[1]
@@ -248,20 +238,10 @@ cal.pc.projection <- function(X, status, individual_id = NULL, labels = NULL,
 
   PCcon=A %*% t(B.T)
 
-  X = X.case
+  A.case = t((t(X.case[, keep, drop=FALSE])-XCM[keep])/XSD[keep])
+  PCcase=A.case %*% t(B.T)
 
-  XPi = (colSums(X)+1)/(2+(2*dim(X)[1]))
-  XSD = (XPi * (1-XPi))^0.5
-
-  XCM = colMeans(X)
-  A = t((t(X)-XCM)/XSD)
-  A = A[,colSums(is.na(A))<nrow(A)]
-
-  PCcase=A %*% t(B.T)
-
-  label.status=rep('control',dim(PCcon)[1])
-  tmp.label=rep('case',dim(PCcase)[1])
-  label.status = c(label.status,tmp.label)
+  label.status = c(rep('control',nrow(PCcon)), rep('case',nrow(PCcase)))
 
   PC_project = rbind(PCcon,PCcase)
 

@@ -10,7 +10,7 @@ cal.pc.projection(
   individual_id = NULL,
   labels = NULL,
   no.pc = NA,
-  data.type = "linear"
+  data.type = "snp"
 )
 }
 \arguments{
@@ -28,7 +28,10 @@ names.}
 \item{no.pc}{Number of PCs to compute. If NA (default), all PCs are
 computed.}
 
-\item{data.type}{Type of data in X: "linear" (default) or "snp".}
+\item{data.type}{Type of data in X: "snp" (default) for SNPs in additive
+coding, or "linear" for numeric data. It sets how each column is scaled.
+Both the centre and the scale are taken from the control group and applied
+to the cases.}
 }
 \value{
 A list in which controls come first, then cases:
@@ -53,6 +56,7 @@ data(example_SNP)
 
 #Create a random list of disease status, 1 = Control and 2 = Case
 
+set.seed(1)
 ind_status <- sample(c(1,2), size = length(sample_labels), replace = TRUE)
 
 PCs <- cal.pc.projection(simsnp$snp, status = ind_status,
