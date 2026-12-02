@@ -20,10 +20,10 @@ The NOTE is from "checking CRAN incoming feasibility":
 * Possibly misspelled words in DESCRIPTION: "Bhatia", "et", "al". These are
   the citation "Bhatia et al. (2013)" in the format CRAN asks for and are
   spelled correctly.
-* On one win-builder run the PLINK documentation URL
+* On win-builder R-release only, the PLINK documentation URL
   <https://www.cog-genomics.org/plink/1.9/formats#bed> timed out. The URL is
-  the official PLINK file-format page and loads normally; the timeout was
-  temporary.
+  the official PLINK file-format page; it passed the URL check on win-builder
+  R-devel and loads normally elsewhere.
 
 Some runs also show a NOTE that the DOI <doi:10.1101/gr.154831.113> returned
 HTTP 403 for the automated check. The DOI is valid and opens in a browser.
