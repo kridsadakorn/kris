@@ -12,7 +12,6 @@ status](https://www.r-pkg.org/badges/version/KRIS)](https://CRAN.R-project.org/p
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 [![Lifecycle:
 maturing](https://img.shields.io/badge/lifecycle-maturing-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html)
-[![DOI](https://zenodo.org/badge/333291793.svg)](https://zenodo.org/badge/latestdoi/333291793)
 [![FOSSA
 Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fkridsadakorn%2Fkris.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fkridsadakorn%2Fkris?ref=badge_shield)
 <!-- badges: end -->

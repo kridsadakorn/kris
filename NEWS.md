@@ -1,3 +1,7 @@
+# KRIS 1.1.13
+
+* Removed the Zenodo DOI badge from the README: its link was broken (404) and the archive only holds version 1.1.7 from 2021 (ISSUE-010).
+
 # KRIS 1.1.12
 
 * `cal.pc.projection()` now centres and scales the cases with the mean and spread of the control group, so the cases are projected onto the control PCs. Before, the cases were centred on their own mean, which removed any shift between cases and controls. Control PCs are unchanged (ISSUE-009).
